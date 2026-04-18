@@ -9,7 +9,7 @@ import (
 
 // 列出指定命名空间的 Pod 名称
 func ListPods(namespace string) ([]string, error) {
-	cmd := exec.Command("kubectl", "get", "pods", "-n", "namespace", "-o", "name")
+	cmd := exec.Command("kubectl", "get", "pods", "-n", namespace, "-o", "name")
 	output, err := cmd.CombinedOutput()
 	if err != nil {
 		return nil, errors.New(string(output))
